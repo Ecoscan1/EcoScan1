@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Scan - تطبيق المسح الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="header-content">
+                <i class="fas fa-recycle"></i>
+                <h1>Eco Scan</h1>
+            </div>
+        </div>
+
+        <!-- Loading Bar -->
+        <div class="loading-container" id="loadingContainer">
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <div class="loading-text" id="loadingText">جاري تحميل النماذج...</div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('scan')">
+                المسح
+            </button>
+            <button class="tab-btn" onclick="switchTab('examples')">
+                الأمثلة
+            </button>
+            <button class="tab-btn" onclick="switchTab('tips')">
+                النصائح
+            </button>
+            <button class="tab-btn" onclick="switchTab('info')">
+                المعلومات
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Scan Tab -->
+            <div class="tab-pane active" id="scan">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-camera"></i>
+                        <h2>مسح النفايات</h2>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            انقر لتحميل صورة النفايات
+                        </div>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            اختر صورة
+                        </button>
+                        <input type="file" id="fileInput" accept="image/*" class="hidden" disabled>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h2>نتيجة التحليل</h2>
+                    </div>
+                    <img id="resultImage" class="result-image" alt="الصورة المحللة">
+                    <div id="placeholderText" class="upload-text">
+                        📷 لم يتم تحميل أي صورة بعد
+                    </div>
+                    <div id="resultEmoji" class="result-emoji"></div>
+                    <div id="resultText" class="result-text"></div>
+                    
+                    <button id="mapBtn" class="action-btn hidden">
+                        <i class="fas fa-map-marker-alt"></i> أماكن التدوير القريبة
+                    </button>
+                    <button id="resetBtn" class="action-btn secondary hidden">
+                        <i class="fas fa-redo"></i> مسح جديد
+                    </button>
+                </div>
+            </div>
+
+            <!-- Examples Tab -->
+            <div class="tab-pane" id="examples">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-images"></i>
+                        <h2>مواد قابلة للتدوير</h2>
+                    </div>
+                    <div class="examples-grid">
+                        <div class="example-card recyclable">
+                            <img src="https://i.ibb.co/99gR23Dw/image.png" alt="زجاج" class="example-image">
+                            <div class="example-label">زجاج</div>
+                            <div class="example-badge badge-recyclable">قابل للتدوير</div>
+                        </div>
+                        <div class="example-card recyclable">
+                            <img src="https://i.ibb.co/KjhrtmYL/image.png" alt="المونيوم" class="example-image">
+                            <div class="example-label">المونيوم</div>
+                            <div class="example-badge badge-recyclable">قابل للتدوير</div>
+                        </div>
+                        <div class="example-card recyclable">
+                            <img src="https://i.ibb.co/qMDYWmTL/image.png" alt="كرتون" class="example-image">
+                            <div class="example-label">كرتون</div>
+                            <div class="example-badge badge-recyclable">قابل للتدوير</div>
+                        </div>
+                        <div class="example-card recyclable">
+                            <img src="https://i.ibb.co/xqrtg2Nt/image.png" alt="زجاج" class="example-image">
+                            <div class="example-label">زجاج</div>
+                            <div class="example-badge badge-recyclable">قابل للتدوير</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-ban"></i>
+                        <h2>مواد غير قابلة للتدوير</h2>
+                    </div>
+                    <div class="examples-grid">
+                        <div class="example-card not-recyclable">
+                            <img src="https://i.ibb.co/jPNmHft2/image.png" alt="بقايا طعام" class="example-image">
+                            <div class="example-label">بقايا طعام</div>
+                            <div class="example-badge badge-not-recyclable">غير قابل للتدوير</div>
+                        </div>
+                        <div class="example-card not-recyclable">
+                            <img src="https://i.ibb.co/21ngc5fH/image.png" alt="اكياس بلاستيك" class="example-image">
+                            <div class="example-label">أكياس بلاستيكية</div>
+                            <div class="example-badge badge-not-recyclable">غير قابل للتدوير</div>
+                        </div>
+                        <div class="example-card not-recyclable">
+                            <img src="https://i.ibb.co/Pz3DSbcf/image.png" alt="مناديل مستخدمة" class="example-image">
+                            <div class="example-label">مناديل مستخدمة</div>
+                            <div class="example-badge badge-not-recyclable">غير قابل للتدوير</div>
+                        </div>
+                        <div class="example-card not-recyclable">
+                            <img src="https://i.ibb.co/NnCfgsbM/image.png" alt="بطاريات" class="example-image">
+                            <div class="example-label">بطاريات</div>
+                            <div class="example-badge badge-not-recyclable">غير قابل للتدوير</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Tab -->
+            <div class="tab-pane" id="tips">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h2>نصائح للتدوير</h2>
+                    </div>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> افصل المواد حسب النوع قبل التدوير</li>
+                        <li><i class="fas fa-check"></i> نظف العلب والزجاجات جيداً</li>
+                        <li><i class="fas fa-check"></i> أزل الأغطية والملصقات</li>
+                        <li><i class="fas fa-check"></i> اضغط الزجاجات لتوفير المساحة</li>
+                        <li><i class="fas fa-check"></i> استخدم الحاويات المخصصة</li>
+                        <li><i class="fas fa-check"></i> تجنب تلوث المواد القابلة للتدوير</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Info Tab -->
+            <div class="tab-pane" id="info">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h2>حول التطبيق</h2>
+                    </div>
+                    <p style="text-align: right; line-height: 1.6; color: var(--dark); margin-bottom: 15px;">
+                        Eco Scan هو تطبيق ذكي يستخدم تقنيات الذكاء الاصطناعي للتعرف على النفايات وتحديد ما إذا كانت قابلة لإعادة التدوير أم لا. يساعد التطبيق في نشر الوعي البيئي وتشجيع إعادة التدوير.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i>
+                        <h2>فريق المطورين</h2>
+                    </div>
+                    <div class="dropdown">
+                        <div class="dropdown-header" onclick="toggleDropdown()">
+                            <h3>عرض فريق المطورين</h3>
+                            <i class="fas fa-chevron-down dropdown-icon" id="dropdownIcon"></i>
+                        </div>
+                        <div class="dropdown-content" id="dropdownContent">
+                            <div class="developers-grid">
+                                <div class="developer-card">
+                                    <div class="developer-name">عبدالله مصطفي</div>
+                                    <div class="developer-role">مطور رئيسي</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">عبدالرحمن رمضان</div>
+                                    <div class="developer-role">مصمم واجهات</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">عبد الرحمن صبحي</div>
+                                    <div class="developer-role">مطور AI</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">احمد بسيوني</div>
+                                    <div class="developer-role">مختبر جودة</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">مصطفي طلعت</div>
+                                    <div class="developer-role">مطور مساعد</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">ادم</div>
+                                    <div class="developer-role">مدير مشروع</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">محمد احمد</div>
+                                    <div class="developer-role">مطور قاعدة بيانات</div>
+                                </div>
+                                <div class="developer-card">
+                                    <div class="developer-name">زياد السيد</div>
+                                    <div class="developer-role">مختبر أداء</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="switchTab('scan')">
+                <i class="fas fa-camera nav-icon"></i>
+                <span class="nav-label">مسح</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('examples')">
+                <i class="fas fa-images nav-icon"></i>
+                <span class="nav-label">أمثلة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('tips')">
+                <i class="fas fa-lightbulb nav-icon"></i>
+                <span class="nav-label">نصائح</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchTab('info')">
+                <i class="fas fa-info-circle nav-icon"></i>
+                <span class="nav-label">معلومات</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.13.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.0/dist/coco-ssd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
